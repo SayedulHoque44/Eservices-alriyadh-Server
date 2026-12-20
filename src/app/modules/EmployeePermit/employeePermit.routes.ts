@@ -27,6 +27,11 @@ adminRouter.get("/", validateRequest(EmployeePermitValidation.adminList), catchA
   const data = await EmployeePermitService.list(req.query as unknown as TEmployeePermitQuery);
   sendResponse(res, { statusCode: httpStatus.OK, success: true, data });
 }));
+// Dashboard counter. Declared before "/:id" so "stats" is not read as an ID.
+adminRouter.get("/stats", catchAsync(async (_req, res) => {
+  const data = await EmployeePermitService.stats();
+  sendResponse(res, { statusCode: httpStatus.OK, success: true, data });
+}));
 adminRouter.post("/", validateRequest(EmployeePermitValidation.create), catchAsync(async (req, res) => {
   const data = await EmployeePermitService.create(req.body);
   sendResponse(res, { statusCode: httpStatus.CREATED, success: true, message: "Employee permit created", data });

@@ -16,4 +16,11 @@ export interface IEmployeePermit {
   createdAt: Date;
   updatedAt: Date;
 }
-export type TEmployeePermitQuery = { search?: string; page: number; limit: number; sort: "newest" | "oldest" };
+export type TEmployeePermitQuery = {
+  search?: string;
+  from?: string; // ISO date-time, created on/after
+  to?: string; // ISO date-time, created on/before
+  page: number;
+  limit: number;
+  sort: "newest" | "oldest";
+};
