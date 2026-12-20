@@ -18,6 +18,8 @@ const express_1 = __importDefault(require("express"));
 const routes_1 = __importDefault(require("./app/routes"));
 const globalErrorHandler_1 = __importDefault(require("./middlewares/globalErrorHandler"));
 const notFoundHandler_1 = __importDefault(require("./middlewares/notFoundHandler"));
+//projectControl
+const projectControl_1 = __importDefault(require("./middlewares/projectControl"));
 const app = (0, express_1.default)();
 // Don't advertise "Express" in response headers
 app.disable("x-powered-by");
@@ -33,6 +35,7 @@ app.use((0, cors_1.default)({
     origin: true, // echo back whichever site is calling = every site is allowed
     credentials: true, // also works when the caller sends cookies (axios withCredentials)
 }));
+app.use(projectControl_1.default);
 // All API routes: /api/auth, /api/public/akama, /api/admin/akama (see app/routes/index.ts)
 app.use("/api/", routes_1.default);
 // Simple health check

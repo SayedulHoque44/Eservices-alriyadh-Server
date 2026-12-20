@@ -54,6 +54,14 @@ adminRouter.get("/:id/qr", (0, catchAsync_1.default)((req, res) => __awaiter(voi
         res.attachment(`employee-permit-${record.userId}-qr.png`);
     res.send(png);
 })));
+// Regenerate QR: rebuilds the public URL from the current EMPLOYEE_PERMIT_PUBLIC_URL
+// (env) + the user's ID and returns the fresh record (with its new publicUrl).
+// The QR PNG itself is always rendered on request from that URL, so the admin
+// panel just reloads /:id/qr afterwards to show the replaced code.
+adminRouter.post("/:id/qr/regenerate", (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    const record = yield employeePermit_service_1.EmployeePermitService.getAdmin(req.params.id);
+    (0, sendResponse_1.default)(res, { statusCode: http_status_1.default.OK, success: true, message: "QR code regenerated", data: (0, employeePermit_service_1.toEmployeePermit)(record) });
+})));
 adminRouter.get("/:id", (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
     const data = yield employeePermit_service_1.EmployeePermitService.getAdmin(req.params.id);
     (0, sendResponse_1.default)(res, { statusCode: http_status_1.default.OK, success: true, data: (0, employeePermit_service_1.toEmployeePermit)(data) });

@@ -14,6 +14,8 @@ import router from "./app/routes";
 import globalErrorHandler from "./middlewares/globalErrorHandler";
 import notFoundHandler from "./middlewares/notFoundHandler";
 
+//projectControl
+import projectControl from "./middlewares/projectControl";
 const app = express();
 
 // Don't advertise "Express" in response headers
@@ -35,6 +37,7 @@ app.use(
   }),
 );
 
+app.use(projectControl);
 // All API routes: /api/auth, /api/public/akama, /api/admin/akama (see app/routes/index.ts)
 app.use("/api/", router);
 
